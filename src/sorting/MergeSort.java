@@ -1,4 +1,4 @@
-/*Leetcode:912
+package sorting;/*Leetcode:912
 912. Sort an Array
 Given an array of integers nums, sort the array in ascending order and return it.
 You must solve the problem without using any built-in functions in O(nlog(n)) time complexity and with the smallest space complexity possible.
@@ -135,4 +135,15 @@ Input	Output
 🎯 One-liner Summary
 
 “Merge sort recursively divides the array into halves, sorts each half, and merges them
-to produce a fully sorted array in O(n log n) time.”*/
+to produce a fully sorted array in O(n log n) time.”
+*
+* ✅ Summary in 7–8 Quick Points
+
+Uses Divide & Conquer.
+Recursively splits array into halves.
+Base case: one element is sorted.
+Merge two sorted halves using two pointers.
+Always runs in O(n log n).
+Needs extra space.
+Stable sorting algorithm.
+Better than O(n²) for large data.*/

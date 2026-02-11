@@ -1,4 +1,5 @@
-/*GFG-
+package sorting;/*GFG-Count Inversions
+
 Given an array of integers arr[]. You have to find the Inversion Count of the array.
 Note : Inversion count is the number of pairs of elements (i, j) such that i < j and arr[i] > arr[j].
 Examples:
@@ -153,4 +154,54 @@ In-place	No
 
 "Merge sort counts inversions by adding (mid - left + 1) whenever a right element is smaller than the current left element,
  because it forms inversions with all remaining elements in the left half."*/
+
+/*Detailed notes:
+* Key Steps / Approach — Count of Smaller Numbers After Self
+Initialize Index Array
+index[i] = i → stores the original positions of elements in nums.
+This allows us to sort positions without losing original order information.
+Count Array
+count[i] → stores how many smaller elements appear after nums[i] in the array.
+Initially all values are 0.
+
+Temporary Array
+temp[] → used during merge to temporarily store sorted indices.
+Helps avoid overwriting index[] while merging.
+Modified Merge Sort
+Perform merge sort on the index[] array instead of nums[].
+Left and right halves are recursively sorted based on values in nums.
+Merge Function (Core Logic)
+
+Use three pointers:
+left → start of left half
+right → start of right half
+rightCount → number of elements from right half already placed before left
+
+Counting Logic
+If nums[index[right]] < nums[index[left]]:
+Place index[right] first.
+Increment rightCount (this means one smaller element is before all remaining left elements).
+
+Else:
+Add rightCount to count[index[left]].
+Place index[left].
+Remaining Elements Handling
+
+If left elements remain:
+Add rightCount to each remaining left element’s count.
+
+If right elements remain:
+Just copy them — no counting needed.
+Copy Back
+Copy merged indices from temp[] back to index[] for next merge steps.
+
+Return Result
+After merge sort finishes, count[i] holds the number of smaller elements after nums[i].
+Convert count[] to List<Integer> and return.
+
+One-Line Summary
+“Sort indices using merge sort and count how many right-side elements jump ahead of each left element.”
+
+*/
+
 
